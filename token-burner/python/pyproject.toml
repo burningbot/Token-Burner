@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "token-burner"
+version = "0.1.0"
+description = "An industrial-grade AI token furnace. A protest library for the post-optimization era."
+readme = "../../README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["ai", "llm", "protest", "satire", "tokens", "anti-optimization"]
+authors = [
+    { name = "anonymous" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.5",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+anthropic = ["anthropic>=0.25"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "respx>=0.21",  # for mocking httpx in tests
+]
+
+[project.scripts]
+token-burner = "token_burner.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/anonymous/token-burner"
+Issues = "https://github.com/anonymous/token-burner/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["token_burner"]
+
+[tool.hatch.build.targets.sdist]
+include = ["token_burner", "tests", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -q"
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+ignore_missing_imports = true

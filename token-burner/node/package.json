@@ -1,0 +1,67 @@
+{
+  "name": "token-burner",
+  "version": "0.1.0",
+  "description": "An industrial-grade AI token furnace. A protest library for the post-optimization era.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./serious": {
+      "import": "./dist/serious.js",
+      "types": "./dist/serious.d.ts"
+    },
+    "./blaze": {
+      "import": "./dist/blaze.js",
+      "types": "./dist/blaze.d.ts"
+    },
+    "./strategies": {
+      "import": "./dist/strategies/index.js",
+      "types": "./dist/strategies/index.d.ts"
+    }
+  },
+  "bin": {
+    "token-burner": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "protest",
+    "satire",
+    "tokens",
+    "anti-optimization"
+  ],
+  "author": "anonymous",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pino": "^9.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "msw": "^2.2.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

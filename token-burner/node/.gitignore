@@ -1,0 +1,10 @@
+# Node — local override
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.nyc_output/
+.npm
+.yarn
+.pnpm-store/
