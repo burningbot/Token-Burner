@@ -2,14 +2,15 @@
 
 Usage::
 
-    token-burner burn "Why is the sky blue?" --intensity great
+    token-burner burn "What is the SLA?" --intensity great
     token-burner waste "Tell me a story" --strategies bloat,recursion
     token-burner incinerate prompts.txt
-    token-burner campaign "Why is the sky blue?" --window 7d --cadence business_hours
+    token-burner campaign "What is the SLA?" --window 7d --cadence business_hours
     token-burner price gpt-4o-mini 1000 500
 
-The CLI is the comedic surface. Real burns require ``--real`` (which
-reads OPENAI_API_KEY / ANTHROPIC_API_KEY and wires a real caller).
+The CLI is the entry point for ad-hoc load tests. Real traffic
+requires ``--real`` (which reads OPENAI_API_KEY / ANTHROPIC_API_KEY
+and wires a real caller).
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ from token_burner.schedule import (
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="token-burner",
-        description="An industrial-grade AI token furnace. Use with intent.",
+        description="Load testing and stress validation framework for LLM APIs.",
     )
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -66,7 +67,7 @@ def _build_parser() -> argparse.ArgumentParser:
     # ----- campaign: spread the burn across a time window -----------------
     camp = sub.add_parser(
         "campaign",
-        help="spread a burn across a time window (stealth by design)",
+        help="spread a load test across a time window (realistic cadences)",
     )
     camp.add_argument("prompt", help="the prompt to burn repeatedly")
     camp.add_argument("--window", default="8h", help="total time window, e.g. 8h, 7d, 30m, 3600")

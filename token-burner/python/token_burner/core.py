@@ -16,15 +16,15 @@ from typing import Any, Literal
 
 
 class Intensity(str, enum.Enum):
-    """How badly do you want to burn?
+    """How aggressively do you want to load the target?
 
     Modelled after the **Richter magnitude scale**: ten discrete levels,
     each a factor of 10 above the previous one. The names follow the
-    standard seismological taxonomy so the receipt reads like a USGS
-    bulletin for your AWS bill.
+    standard seismological taxonomy so a load-test sweep reads like a
+    USGS bulletin.
 
-    M10 is intentionally absurd. If you get there, the receipt will be
-    the last thing you ever print at that company.
+    M10 is intentionally absurd. Treat it as a stress test of the
+    framework itself, not a recommendation for production traffic.
     """
 
     M1_TREMOR = "tremor"  # 1x — instrument-only
@@ -36,7 +36,7 @@ class Intensity(str, enum.Enum):
     M7_MAJOR = "major"  # 1_000_000x — widespread destruction
     M8_GREAT = "great"  # 10_000_000x — city-leveling
     M9_CATASTROPHIC = "catastrophic"  # 100_000_000x — unprecedented
-    M10_LEVELING = "leveling"  # 1_000_000_000x — the bill is the building
+    M10_LEVELING = "leveling"  # 1_000_000_000x — do not run against production
 
     @property
     def magnitude(self) -> int:

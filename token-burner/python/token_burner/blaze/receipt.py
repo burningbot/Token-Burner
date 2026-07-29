@@ -1,6 +1,8 @@
-"""The receipt you take home after a burn.
+"""The receipt you take home after a load test.
 
-Satirical, but the numbers are real.
+Numbers are computed from the actual call (tokens, USD cost, CO2e
+estimate). The verdict field is the engine's pass/fail signal; default
+is ``"ok"`` and downstream code may override it.
 """
 
 from __future__ import annotations
@@ -11,15 +13,16 @@ from typing import Any
 
 
 # CO2 intensity per kWh from a notional US-grid mix, and a notional
-# per-kWh-per-1k-token estimate. Both are made up. The receipt is satire.
+# per-kWh-per-1k-token estimate. Both are approximations; the literature
+# on LLM inference energy varies widely.
 _GRID_KG_CO2_PER_KWH = 0.4
-_KWH_PER_1K_TOKENS = 0.0003  # also made up; the literature is unhelpful
+_KWH_PER_1K_TOKENS = 0.0003  # rough order-of-magnitude estimate
 
 
 
 @dataclass
 class BurnerReceipt:
-    """The itemized bill. Proudly exhaustive."""
+    """The itemized receipt. Captures every call's tokens, cost, and result."""
 
     prompt: str
     response_preview: str
@@ -32,7 +35,7 @@ class BurnerReceipt:
     extra_calls: int = 0
     duration_ms: int = 0
     timestamp: _dt.datetime = field(default_factory=lambda: _dt.datetime.now(_dt.timezone.utc))
-    verdict: str = "wasted, beautifully"
+    verdict: str = "ok"
 
     # ---------------------------------------------------------- formatting
 

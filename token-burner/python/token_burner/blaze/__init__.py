@@ -1,10 +1,11 @@
-"""Blaze mode: the explicit, comedic face of the furnace.
+"""Blaze mode: the explicit, programmatic API.
 
-This module is the public show. The :class:`Furnace` exposes operations
-that read like a manifesto and return a :class:`BurnerReceipt` that
-reads like a tax form.
+This module exposes :class:`Furnace`, the entry point for targeted
+benchmark scripts and CI-driven load tests. Operations return a
+:class:`BurnerReceipt` that captures input/output tokens, USD cost,
+and a verdict for each call.
 
-For temporal/spread campaigns use :class:`BurnSchedule` together with
+For temporal / spread campaigns use :class:`BurnSchedule` together with
 ``Furnace.run_campaign`` (synchronous iterator) or
 ``Furnace.start_campaign`` (background thread).
 

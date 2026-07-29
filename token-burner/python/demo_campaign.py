@@ -1,8 +1,8 @@
-"""Visualize a burn campaign across a time window.
+"""Visualize a load campaign across a time window.
 
-This is the ``temporal axis`` of the furnace in action: it prints an
+This is the ``temporal axis`` of the framework in action: it prints an
 ASCII heatmap of when calls would fire, so you can sanity-check the
-shape of a campaign before letting it loose on your CFO's budget.
+shape of a campaign before letting it run against a real endpoint.
 
 Example::
 
@@ -11,9 +11,8 @@ Example::
     python demo_campaign.py --cadence cron --cron '*/15 9-17 * * 1-5' --window 7d
 
 The heatmap is a 7x24 grid (days × hours). Each cell shows the number of
-calls that would fire in that hour. Stealth is the point: with
-``--cadence business_hours`` the pattern looks like a normal developer
-schedule, not a protest.
+calls that would fire in that hour. With ``--cadence business_hours`` the
+pattern looks like a normal developer schedule.
 """
 from __future__ import annotations
 
@@ -54,7 +53,7 @@ def render_heatmap(times: list[datetime], start: datetime) -> str:
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Preview a burn campaign's temporal shape")
+    p = argparse.ArgumentParser(description="Preview a load campaign's temporal shape")
     p.add_argument("--window", default="7d", help="total time window (e.g. 7d, 8h, 30m)")
     p.add_argument("--cadence", default="business_hours", choices=[c.value for c in Cadence])
     p.add_argument("--distribution", "-d", default="steady", choices=[d.value for d in Distribution])

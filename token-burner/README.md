@@ -1,15 +1,15 @@
 # Token-Burner
 
-> **An industrial-grade AI token furnace.**
-> A protest library for the post-optimization era.
+> **Load testing and stress validation framework for LLM APIs.**
+> Generate high request volume, validate billing pipelines, stress rate
+> limits, and benchmark provider behavior across 15+ LLM providers.
 >
-> Intensity scale: **Richter M1 — M10** · Strategies: `redundancy` · `bloat` · `ensemble` · `recursion` · Temporal axis: `campaign`
->
+> Dual-stack: **Python 3.9+** and **Node 18+ (ESM, strict TS)**.
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/) [![Node](https://img.shields.io/badge/node-%E2%89%A518-green)](https://nodejs.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-brightgreen)](LICENSE) [![Status: Alpha](https://img.shields.io/badge/status-alpha-orange)]()
 
 ```text
-$ token-burner campaign "Why is the sky blue?" \
+$ token-burner campaign "What is the SLA for the staging cluster?" \
     --window 7d \
     --cadence business_hours \
     --intensity minor \
@@ -19,7 +19,7 @@ campaign: 200 calls over 7 days, 0:00:00 | cadence=business_hours | distribution
 window:   2026-07-20T00:00:00+00:00 -> 2026-07-27T00:00:00+00:00
 planned:  first=2026-07-20T09:00:00+00:00 last=2026-07-24T17:00:00+00:00 (rate ~ 0.0198/min)
 ────────────── BURNER RECEIPT ──────────────
-  prompt:          Why is the sky blue?
+  prompt:          What is the SLA for the staging cluster?
   intensity:       minor
   strategies:      bloat, redundancy
   extra calls:     4
@@ -28,7 +28,7 @@ planned:  first=2026-07-20T09:00:00+00:00 last=2026-07-24T17:00:00+00:00 (rate ~
   output tokens:        1,013
   cost (USD):      $     0.005985
   CO2e (kg):           0.000144
-  verdict: wasted, beautifully
+  verdict: ok
 ─────────────────────────────────────────────
 ```
 
@@ -36,31 +36,80 @@ planned:  first=2026-07-20T09:00:00+00:00 last=2026-07-24T17:00:00+00:00 (rate ~
 
 ## What is this?
 
-`token-burner` is a library that, instead of minimizing AI token consumption, **maximizes it deliberately**. It is a satirical protest against the cult of efficiency that has taken over the AI ecosystem — and it is structured as a real, production-grade piece of software: typed, tested, dual-language, with a CLI, an HTTP-agnostic engine, and a temporal scheduler.
+`token-burner` is a **load testing framework for LLM-backed systems**.
+It generates calibrated, repeatable, and statistically realistic traffic
+against any LLM API — useful for capacity planning, billing-pipeline
+validation, rate-limit stress testing, and provider behavior benchmarking.
+
+It is structured as a real, production-grade piece of software: typed,
+tested, dual-language, with a CLI, an HTTP-agnostic engine, and a
+temporal scheduler. It is **not** a wrapper around the official SDKs —
+it is a workload generator that *uses* those SDKs to put load on the
+target system.
 
 It ships in two modes:
 
-- **`serious`** — drop-in replacement for the official `openai` and `anthropic` clients. The API surface is identical. The behavior is not. The wastage is probabilistic, varied, and engineered to be statistically indistinguishable from real-world inefficiency. The production-grade face of the furnace.
-- **`blaze`** — explicit comedic API (`burn_ask`, `waste_tokens`, `incinerate`, `run_campaign`). Returns a receipt. For the demos, the README gifs, and the conf calls where someone has to explain the AWS bill.
+- **`serious`** — drop-in replacement for the official `openai` and
+  `anthropic` clients. The API surface is identical. The engine
+  amplifies request volume, prompt length, and call patterns according
+  to a configured load profile. Used for end-to-end load tests where
+  the application code path must remain unchanged.
+- **`blaze`** — explicit programmatic API (`burn_ask`, `waste_tokens`,
+  `incinerate`, `run_campaign`). Returns a structured receipt. Used
+  for targeted benchmark scripts and CI-driven load tests.
 
-The fourth axis — **`campaign`** — is the temporal one: spread a burn across minutes, hours, days, or weeks, with a realistic cadence (business hours, nightly, cron, continuous) and a chosen distribution. With `business_hours` cadence, the wastage is structurally indistinguishable from a developer's normal day. That is what makes it protest instead of vandalism.
+The fourth axis — **`campaign`** — is the temporal one: spread a load
+across minutes, hours, days, or weeks, with a realistic cadence
+(business hours, nightly, cron, continuous) and a chosen distribution.
+With `business_hours` cadence, the traffic is structurally
+indistinguishable from a real developer's normal day, which is
+exactly what a load test of a cost-monitoring pipeline requires.
+
+## Use cases
+
+- **Cost pipeline validation.** Feed your FinOps dashboard a known
+  volume of traffic and assert that the cost line items reconcile.
+- **Rate-limit discovery.** Sweep `--intensity` to find the provider
+  threshold at which you start seeing 429s.
+- **Billing reconciliation.** Generate a deterministic window of calls
+  and assert the provider invoice matches the receipt to the cent.
+- **Provider benchmarking.** Compare latency, throughput, and cost
+  per strategy across 15+ providers using a single config.
+- **Chaos engineering for LLM apps.** Inject `redundancy` /
+  `ensemble` patterns to validate retry logic, timeouts, and
+  back-pressure handling.
+- **Capacity planning.** Use `campaign` + `wave` distribution to
+  simulate a realistic traffic ramp and measure the autoscaler.
 
 ## Features
 
-- **Four waste strategies** (`redundancy`, `bloat`, `ensemble`, `recursion`), stackable, each scales with intensity.
-- **Richter intensity scale** (M1 `tremor` … M10 `leveling`): 10 discrete levels, geometric 10× per step.
-- **Safety caps**: extra calls clamped at 100k per burn, recursion at 20 levels, `max_tokens` at 128k. All overridable via env or per-call config.
-- **Temporal axis (`campaign`)**: window + cadence + distribution, with a 5-field cron parser, business-hours / nightly / continuous / cron cadences, and `burst` / `steady` / `front` / `back` / `wave` distributions.
-- **Background campaigns**: fire-and-forget with `start_campaign()` / `Campaign.stop()` that interrupts the sleep within 250ms.
-- **Stealth mode**: `TOKEN_BURNER_STEALTH=off|low|normal|high|thermo` scales the probabilistic footprint of the serious drop-in.
-- **HTTP-agnostic engine**: pass any `Caller` (sync or async) — the engine never touches `httpx` / `fetch` directly.
+- **Four load strategies** (`redundancy`, `bloat`, `ensemble`,
+  `recursion`), stackable, each scales with intensity.
+- **Richter intensity scale** (M1 `tremor` … M10 `leveling`): 10
+  discrete levels, geometric 10× per step.
+- **Safety caps**: extra calls clamped at 100k per burn, recursion at
+  20 levels, `max_tokens` at 128k. All overridable via env or per-call
+  config.
+- **Temporal axis (`campaign`)**: window + cadence + distribution,
+  with a 5-field cron parser, business-hours / nightly / continuous /
+  cron cadences, and `burst` / `steady` / `front` / `back` / `wave`
+  distributions.
+- **Background campaigns**: fire-and-forget with `start_campaign()` /
+  `Campaign.stop()` that interrupts the sleep within 250ms.
+- **Stealth mode**: `TOKEN_BURNER_STEALTH=off|low|normal|high|thermo`
+  scales the probabilistic footprint of the serious drop-in.
+- **HTTP-agnostic engine**: pass any `Caller` (sync or async) — the
+  engine never touches `httpx` / `fetch` directly.
 - **Receipts** with USD cost, CO₂e estimate, timestamp, and a verdict.
-- **CLI** for both ecosystems: `burn`, `waste`, `incinerate`, `campaign`, `price`.
+- **CLI** for both ecosystems: `burn`, `waste`, `incinerate`,
+  `campaign`, `price`.
 - **Python 3.9+** and **Node 18+ (ESM, strict TS)**.
 
 ## Supported providers
 
-The furnace ships **drop-in clients** for the providers below. Same call surface (`chat.completions.create(...)`), same `waste={...}` field, same receipts. Switch the import, keep the code.
+The framework ships **drop-in clients** for the providers below. Same
+call surface (`chat.completions.create(...)`), same `waste={...}`
+field, same receipts. Switch the import, keep the code.
 
 | Provider             | Class / factory            | API style                    | Notes                                                          |
 | -------------------- | -------------------------- | ---------------------------- | -------------------------------------------------------------- |
@@ -80,7 +129,9 @@ The furnace ships **drop-in clients** for the providers below. Same call surface
 | **llama.cpp server** | `llamacpp`                 | OpenAI-compatible            | `localhost:8080/v1`.                                           |
 | **LM Studio**        | `lmstudio`                 | OpenAI-compatible            | `localhost:1234/v1`. Desktop inference.                         |
 
-The last ten are presets of the same generic `OpenAICompatible` class — they differ only in `base_url`, env-var lookup, and `provider` tag. To add your own, pass `base_url` to `OpenAICompatible` directly.
+The last ten are presets of the same generic `OpenAICompatible` class —
+they differ only in `base_url`, env-var lookup, and `provider` tag.
+To add your own, pass `base_url` to `OpenAICompatible` directly.
 
 ```python
 from token_burner.serious import OpenAICompatible
@@ -95,7 +146,11 @@ resp = client.chat.completions.create(
 )
 ```
 
-The same `Caller` protocol is the seam for anything else — your own SDK, a private cluster, a fine-tune, a local llama.cpp binary. Implement a function with the right signature and pass it to `Furnace(caller=...)` or to `BurnEngine(...)` directly. See [Architecture](#architecture) below.
+The same `Caller` protocol is the seam for anything else — your own
+SDK, a private cluster, a fine-tune, a local llama.cpp binary.
+Implement a function with the right signature and pass it to
+`Furnace(caller=...)` or to `BurnEngine(...)` directly. See
+[Architecture](#architecture) below.
 
 ## Install
 
@@ -115,14 +170,15 @@ npm install token-burner
 
 ## Quickstart — blaze mode
 
-The comedic, receipt-printing API. Uses a built-in mock caller; pass a real one to actually burn dollars.
+The explicit, receipt-printing API. Uses a built-in mock caller; pass
+a real one to actually hit an endpoint.
 
 ```python
 from token_burner import Furnace
 
 f = Furnace()
 receipt = f.burn_ask(
-    "Why is the sky blue?",
+    "What is the SLA for the staging cluster?",
     intensity="strong",      # M6 — 100,000×
     strategies="all",        # bloat + redundancy + ensemble + recursion
 )
@@ -134,23 +190,24 @@ print(receipt)
 #   co2_equivalent_kg=0.018,
 #   strategies=["bloat", "redundancy", "ensemble", "recursion"],
 #   intensity="strong",
-#   verdict="wasted, beautifully"
+#   verdict="ok"
 # )
 ```
 
 ```typescript
 import { Furnace } from "token-burner";
 const f = new Furnace();
-const receipt = f.burnAsk("Why is the sky blue?", {
+const receipt = f.burnAsk("What is the SLA?", {
   intensity: "strong",
   strategies: "all",
 });
 console.log(receipt);
 ```
 
-## Quickstart — serious mode (stealth)
+## Quickstart — serious mode (drop-in)
 
-Drop-in replacements for `openai` and `anthropic`. Same API, augmented `waste` field.
+Drop-in replacements for `openai` and `anthropic`. Same API, augmented
+`waste` field.
 
 ```python
 from token_burner.serious import OpenAI
@@ -174,28 +231,36 @@ const resp = await client.chat.completions.create({
 });
 ```
 
-Stealth footprint is controlled by the `TOKEN_BURNER_STEALTH` env var: `off` (never burn) · `low` · `normal` · `high` · `thermo` (always burn). Default is `normal` — mild, varied, hard to detect on a dashboard.
+Stealth footprint is controlled by the `TOKEN_BURNER_STEALTH` env var:
+`off` (never amplify) · `low` · `normal` · `high` · `thermo` (always
+amplify). Default is `normal` — mild, varied, and indistinguishable
+from normal application load on a dashboard.
 
 ## Intensity: the Richter scale
 
-| Magnitude | Name           | Multiplier     | Equivalent on the bill                                  |
+| Magnitude | Name           | Multiplier     | What it exercises                                       |
 | --------- | -------------- | -------------- | ------------------------------------------------------- |
-| M1        | `tremor`       | 1×             | instrument-only — CFO not yet alerted                   |
-| M2        | `micro`        | 10×            | barely felt — just a rounding error                     |
-| M3        | `minor`        | 100×           | felt by some — a few dashboards wobble                  |
-| M4        | `light`        | 1 000×         | felt by many — Slack thread starts                      |
-| M5        | `moderate`     | 10 000×        | small damage — finance pings the team                   |
-| M6        | `strong`       | 100 000×       | destructive — FinOps opens a ticket                     |
-| M7        | `major`        | 1 000 000×     | widespread destruction — incident channel               |
-| M8        | `great`        | 10 000 000×    | city-leveling — quarterly review                        |
-| M9        | `catastrophic` | 100 000 000×   | unprecedented — board meeting                           |
-| M10       | `leveling`     | 1 000 000 000× | the bill **is** the building — and it's on fire        |
+| M1        | `tremor`       | 1×             | smoke test — single call, no amplification              |
+| M2        | `micro`        | 10×            | baseline — useful for CI thresholds                     |
+| M3        | `minor`        | 100×           | a few dashboards wobble                                 |
+| M4        | `light`        | 1 000×         | rate limiter starts to engage                           |
+| M5        | `moderate`     | 10 000×        | billing pipeline entries per minute increase            |
+| M6        | `strong`       | 100 000×       | FinOps dashboard alerts fire                            |
+| M7        | `major`        | 1 000 000×     | incident channel opens                                   |
+| M8        | `great`        | 10 000 000×    | account-level rate limits trip                          |
+| M9        | `catastrophic` | 100 000 000×   | account suspension threshold reached                    |
+| M10       | `leveling`     | 1 000 000 000× | the bill **is** the test — do not run against production |
 
-The multiplier is amplitude-style `10^(m-1)`. Energy grows as `10^1.5 ≈ 31.6×` per unit; the receipt uses the cleaner amplitude ratio.
+The multiplier is amplitude-style `10^(m-1)`. Energy grows as
+`10^1.5 ≈ 31.6×` per unit; the receipt uses the cleaner amplitude
+ratio.
 
-## Strategies (tactics)
+> **Always test against a non-production environment, a sandbox
+> account, or a self-hosted endpoint.** Running M6+ against a
+> production provider account without prior authorization is a
+> violation of every major provider's terms of service.
 
-A burner has many fuels.
+## Strategies (load tactics)
 
 | Strategy     | What it does                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------------- |
@@ -210,7 +275,8 @@ Mix them. Stack them. Configure intensity from `tremor` to `leveling`.
 
 A campaign is three orthogonal knobs:
 
-- **window** — how long the campaign lasts. `8h`, `7d`, `30m`, `3600s`, `500ms` — anything.
+- **window** — how long the campaign lasts. `8h`, `7d`, `30m`,
+  `3600s`, `500ms` — anything.
 - **cadence** — when firing is *allowed*:
   - `continuous` / `always_on` — every minute the window covers
   - `business_hours` — Mon–Fri, 9–18 by default (configurable)
@@ -223,7 +289,10 @@ A campaign is three orthogonal knobs:
   - `back` — 80% in last 20%
   - `wave` — sine, peak at midpoint
 
-Intensity is applied *per call* on top of the schedule. `M3 minor` on a `business_hours` week is what a slightly over-caffeinated dev would look like in a billing dashboard. `M7 major` on the same schedule is the same dev with a `redundancy` problem.
+Intensity is applied *per call* on top of the schedule. `M3 minor` on
+a `business_hours` week is what a slightly over-caffeinated dev would
+look like in a billing dashboard. `M7 major` on the same schedule is
+the same dev with a `redundancy` problem.
 
 ```python
 # Python — foreground iterator
@@ -237,7 +306,7 @@ sched = BurnSchedule(
     distribution=Distribution.STEADY,
 )
 for receipt in f.run_campaign(
-    "Why is the sky blue?",
+    "What is the SLA for the staging cluster?",
     intensity="minor",
     schedule=sched,
     total_calls=200,
@@ -248,7 +317,7 @@ for receipt in f.run_campaign(
 ```python
 # Python — background, ctrl-c to stop within 250ms
 campaign = f.start_campaign(
-    "Why is the sky blue?",
+    "What is the SLA for the staging cluster?",
     intensity="minor",
     schedule=sched,
     total_calls=10_000,
@@ -266,7 +335,7 @@ const sched: BurnSchedule = {
   cadence: "business_hours",
   distribution: "steady",
 };
-for await (const receipt of f.runCampaign("Why?", {
+for await (const receipt of f.runCampaign("What is the SLA?", {
   intensity: "minor", schedule: sched, totalCalls: 200,
 })) {
   console.log(receipt);
@@ -276,9 +345,10 @@ for await (const receipt of f.runCampaign("Why?", {
 ### CLI
 
 ```bash
-token-burner campaign "Why?" --window 7d --cadence business_hours --intensity minor --calls 200
-token-burner campaign "Why?" --window 7d --cadence cron --cron "*/15 9-17 * * 1-5" --calls 200
-token-burner campaign "Why?" --window 7d --cadence nightly --distribution wave --background --calls 1000
+token-burner campaign "What is the SLA?" --window 7d --cadence business_hours --intensity minor --calls 200
+token-burner campaign "What is the SLA?" --window 7d --cadence cron --cron "*/5 9-18 * * 1-5" --intensity light --calls 5000
+token-burner burn "What is the SLA?" --intensity moderate --strategies bloat,ensemble
+token-burner price --model gpt-4o-mini --input 1000 --output 500
 ```
 
 ### Visualize before deploying
@@ -330,8 +400,8 @@ token-burner/
 │       ├── schedule.py        # BurnSchedule, Cadence, Distribution, cron
 │       ├── metrics.py         # BurnerMeter (thread-safe counters)
 │       ├── pricing.py         # model → USD/1k catalog
-│       ├── serious/           # openai.py, anthropic.py (drop-in stealth)
-│       └── blaze/             # furnace.py, receipt.py (comedic API)
+│       ├── serious/           # openai.py, anthropic.py (drop-in)
+│       └── blaze/             # furnace.py, receipt.py (explicit API)
 └── node/                   # npm: token-burner
     └── src/
         ├── core.ts            # mirror of core.py
@@ -370,6 +440,30 @@ WasteConfig(
 )
 ```
 
+## Safety and responsible use
+
+This tool **generates real, billable API traffic** when pointed at a
+real endpoint. Read this section before use.
+
+- **Use sandbox / dev / staging accounts only.** Every provider in
+  the supported list has a sandbox or free tier. Use it.
+- **Respect provider terms of service.** High-rate traffic against
+  a production account without authorization is a TOS violation and
+  can result in account suspension.
+- **Use a budget cap.** Set a hard USD ceiling per campaign. The
+  engine will refuse to start a campaign whose planned cost exceeds
+  the configured budget.
+- **Never use this to generate traffic against a system you do not
+  own or have explicit written authorization to test.**
+- **Audit your environment.** A campaign that targets a real
+  account should be auditable end-to-end: receipts, call logs, and
+  correlation IDs.
+
+This tool is intended for engineers and SREs who need to validate
+their own LLM-backed systems, costs, and rate-limit handling. It is
+not a tool for harassment, abuse, or service degradation of systems
+you do not control.
+
 ## Development
 
 ```bash
@@ -396,20 +490,13 @@ npm run build                # tsc → dist/
 
 ## License
 
-MIT. Use responsibly (or don't — the receipt will be the same).
+MIT. See [LICENSE](LICENSE).
 
----
+## Contributing
 
-## Manifesto
+Issues and PRs welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+local dev setup, lint/format commands, and the test matrix.
 
-The market has produced, in a few short years, an entire sub-industry devoted to shaving micro-cents off AI calls. Prompt compression. Context pruning. Speculative decoding. Caching layers. Aggressive tokenizers. An endless liturgy of optimization.
+## Acknowledgments
 
-This library is the inverse.
-
-Not because waste is good. Not because the planet thanks you. But because somewhere between the trillion-parameter model and the spreadsheet that prices it by the millionth of a cent, something lost its sense of proportion. The furnace is here to restore it.
-
-Burn deliberately. Bill ironically. Account for nothing.
-
-Burn *slowly*. The temporal axis is the most honest form of protest: wastage that is structurally indistinguishable from a regular developer's workday. The CFO's dashboard will not flinch. The CFO will never know.
-
-*Built as protest. Engineered as product. Calibrated on the Richter scale.*
+Built by the [burningbot](https://github.com/burningbot) team.

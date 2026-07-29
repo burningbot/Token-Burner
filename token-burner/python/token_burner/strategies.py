@@ -18,9 +18,9 @@ from token_burner.core import (
     WasteConfig,
 )
 
-# Safety cap. The Richter scale was designed for *threat assessment*; the
-# library is designed for *protest*. Both agree that some magnitudes
-# should not be reached without an explicit override.
+# Safety cap. The Richter scale was designed for *threat assessment*; this
+# library uses the same scale for *load-test amplification*. Both agree
+# that some magnitudes should not be reached without an explicit override.
 #
 # Default cap is 100_000 extra calls per single burn. M10's nominal
 # 1_000_000_000x would produce 2_000_000_000 calls (redundancy base 2
@@ -210,7 +210,7 @@ def plan_recursion(
     Implemented as: original call -> critique -> expand -> reformulate ->
     synthesize. Depth scales with magnitude and is clamped to a sane
     maximum because recursion without a cap is a fork bomb, not a
-    protest.
+    load test.
     """
     cap = _max_recursion_depth(config)
     depth = min(max(config.intensity.magnitude, 1), cap)

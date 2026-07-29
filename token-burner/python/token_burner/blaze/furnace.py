@@ -1,14 +1,15 @@
-"""The Furnace. The public, comedic API.
+"""The Furnace. The explicit, programmatic API for targeted load tests.
 
 Use it like this::
 
     from token_burner.blaze import Furnace
     f = Furnace()
-    receipt = f.burn_ask("Why is the sky blue?", intensity="great")
+    receipt = f.burn_ask("What is the SLA for the staging cluster?",
+                         intensity="great")
     print(receipt)
 
 The Furnace ships with a ``mock`` caller. Wire a real one with
-``Furnace(caller=my_caller)`` to actually burn dollars.
+``Furnace(caller=my_caller)`` to actually hit an endpoint.
 """
 
 from __future__ import annotations
@@ -112,7 +113,7 @@ def _resolve_strategies(value: str | Iterable[str] | None) -> list[StrategyName]
 
 
 class Furnace:
-    """The headline product. Burn deliberately."""
+    """The headline product. Run a single load test and return a receipt."""
 
     def __init__(
         self,
@@ -144,7 +145,7 @@ class Furnace:
         strategies: str | Iterable[str] | None = "all",
         print_receipt: bool = True,
     ) -> BurnerReceipt:
-        """Burn with prejudice. Prints the receipt by default."""
+        """Run a single load test at a higher intensity. Prints the receipt by default."""
         r = self._burn(prompt, intensity=intensity, strategies=strategies)
         if print_receipt:
             print(render_receipt(r))
@@ -156,7 +157,7 @@ class Furnace:
         *,
         intensity: str | Intensity = "great",
     ) -> list[BurnerReceipt]:
-        """Burn an entire batch. The CFO will hear about this."""
+        """Run a batch of load tests, one per prompt. Returns the list of receipts."""
         return [self._burn(p, intensity=intensity) for p in prompts]
 
     # ------------------------------------------------------------- campaigns
@@ -236,7 +237,7 @@ class Furnace:
         total_calls: int = 100,
         on_receipt: callable | None = None,
     ) -> "Campaign":
-        """Start a burn campaign in a background thread. Returns immediately.
+        """Start a load campaign in a background thread. Returns immediately.
 
         The campaign keeps firing until the window elapses, the total
         call count is reached, or you call ``campaign.stop()``.
@@ -357,7 +358,7 @@ class Furnace:
 
 
 class Campaign:
-    """Handle for a background burn campaign.
+    """Handle for a background load campaign.
 
     Use ``Furnace.start_campaign(...)`` to get one. Stop with
     ``campaign.stop()``; observe with ``campaign.receipts`` and

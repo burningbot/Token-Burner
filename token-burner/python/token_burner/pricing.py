@@ -5,8 +5,8 @@ ground truth. Used by ``price()`` to compute a receipt in USD.
 
 The catalog covers flagships, mini/nano variants, embeddings, and the
 common fine-tunes seen in production. Numbers reflect published list
-prices at the time of the library release; they will drift. They always
-drift. Update at your leisure; the receipt is a satire, not a tax form.
+prices at the time of the library release; they will drift. Update at
+your leisure via ``register()``.
 """
 
 from __future__ import annotations
@@ -172,8 +172,9 @@ def all_models(provider: Provider | None = None) -> list[str]:
 def price(model: ModelSpec, input_tokens: int, output_tokens: int) -> float:
     """USD cost for a single call. Falls back to zero for unknown models.
 
-    The furnace never refuses to burn. The pricing layer, however, is
-    content to remain ignorant — or to be taught via ``register()``.
+    The engine will still execute the call; the pricing layer just
+    remains silent when it has no rate. Use ``register()`` to teach it
+    new models.
     """
     rate = lookup(model.provider, model.name) or (
         model.input_price_per_1k,

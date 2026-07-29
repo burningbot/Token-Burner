@@ -4,10 +4,10 @@
  * Approximate, deliberately conservative numbers — actual invoices are
  * the ground truth. Used by ``price()`` to compute a receipt in USD.
  *
- * The catalog covers flagships, mini/nano variants, embeddings, and
- * the common fine-tunes seen in production. Numbers reflect published
- * list prices at the time of the library release; they will drift.
- * Update at your leisure; the receipt is a satire, not a tax form.
+ * The catalog covers flagships, mini/nano variants, embeddings, and the
+ * common fine-tunes seen in production. Numbers reflect published list
+ * prices at the time of the library release; they will drift. Update
+ * at your leisure via ``register()``.
  */
 import { ModelSpec, Provider } from "./core.js";
 

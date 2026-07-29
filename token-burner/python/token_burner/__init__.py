@@ -1,14 +1,17 @@
-"""Token-Burner: an industrial-grade AI token furnace.
+"""Token-Burner: load testing and stress validation framework for LLM APIs.
 
-A protest library for the post-optimization era.
+A library that, instead of minimizing token consumption, *amplifies* it
+deliberately — useful for capacity planning, billing-pipeline validation,
+rate-limit stress testing, and provider behavior benchmarking.
 
 Two modes:
 - ``serious``: drop-in replacement for ``openai``/``anthropic`` clients.
-  Same API. Different economics. Stealthy by design.
-- ``blaze``: explicit, comedic API (``burn_ask``, ``waste_tokens``).
-  For the manifestos, the demos, the AWS bill.
+  Same API. The engine amplifies request volume, prompt length, and
+  call patterns according to a configured load profile.
+- ``blaze``: explicit programmatic API (``burn_ask``, ``waste_tokens``,
+  ``incinerate``, ``run_campaign``). Returns a structured receipt.
 
-See README.md for the manifesto.
+See README.md for the full documentation.
 """
 
 from token_burner.core import (

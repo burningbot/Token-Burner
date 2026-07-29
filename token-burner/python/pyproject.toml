@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "token-burner"
 version = "0.1.0"
-description = "An industrial-grade AI token furnace. A protest library for the post-optimization era."
+description = "Load testing and stress validation framework for LLM APIs. Python 3.9+ and Node 18+."
 readme = "../../README.md"
 requires-python = ">=3.9"
 license = "MIT"
-keywords = ["ai", "llm", "protest", "satire", "tokens", "anti-optimization"]
+keywords = ["ai", "llm", "load-testing", "stress-testing", "benchmark", "finops", "tokens"]
 authors = [
-    { name = "anonymous" },
+    { name = "burningbot" },
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -48,8 +48,8 @@ dev = [
 token-burner = "token_burner.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/anonymous/token-burner"
-Issues = "https://github.com/anonymous/token-burner/issues"
+Homepage = "https://github.com/burningbot/Token-Burner"
+Issues = "https://github.com/burningbot/Token-Burner/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["token_burner"]

@@ -1,7 +1,7 @@
 {
   "name": "token-burner",
   "version": "0.1.0",
-  "description": "An industrial-grade AI token furnace. A protest library for the post-optimization era.",
+  "description": "Load testing and stress validation framework for LLM APIs. Python 3.9+ and Node 18+.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -40,15 +40,25 @@
   "keywords": [
     "ai",
     "llm",
-    "protest",
-    "satire",
-    "tokens",
-    "anti-optimization"
+    "load-testing",
+    "stress-testing",
+    "benchmark",
+    "finops",
+    "tokens"
   ],
-  "author": "anonymous",
+  "author": "burningbot",
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/burningbot/Token-Burner.git",
+    "directory": "token-burner/node"
+  },
+  "homepage": "https://github.com/burningbot/Token-Burner#readme",
+  "bugs": {
+    "url": "https://github.com/burningbot/Token-Burner/issues"
   },
   "dependencies": {
     "pino": "^9.0.0",

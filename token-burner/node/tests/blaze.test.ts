@@ -53,7 +53,7 @@ describe("Furnace", () => {
       extraCalls: 0,
       durationMs: 42,
       timestamp: new Date().toISOString(),
-      verdict: "wasted, beautifully",
+      verdict: "ok",
     };
     const out = renderReceipt(r);
     expect(out).toContain("BURNER RECEIPT");

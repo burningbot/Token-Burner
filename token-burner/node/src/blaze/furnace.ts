@@ -1,5 +1,5 @@
 /**
- * The Furnace. The comedic public face.
+ * The Furnace. The explicit, programmatic API for targeted load tests.
  */
 import {
   CompletionResult,
@@ -236,7 +236,7 @@ export class Furnace {
       extraCalls: strategies.length * 2,
       durationMs,
       timestamp: new Date().toISOString(),
-      verdict: "wasted, beautifully",
+      verdict: "ok",
     };
   }
 
@@ -275,7 +275,7 @@ export class Furnace {
       extraCalls: strategies.length * 2,
       durationMs,
       timestamp: new Date().toISOString(),
-      verdict: "wasted, beautifully",
+      verdict: "ok",
     };
   }
 }

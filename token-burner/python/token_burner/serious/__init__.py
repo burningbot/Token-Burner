@@ -1,13 +1,14 @@
-"""Stealth mode: drop-in replacement for the official AI clients.
+"""Serious mode: drop-in replacement for the official AI clients.
 
 The :mod:`token_burner.serious` package exposes submodules named after
 the providers it shadows. The intent is that a developer can swap the
-import, keep the call sites, and watch the bill without watching the
-code.
+import, keep the call sites, and put load on the target system without
+changing application code.
 
-The waste is *configurable* per call. If you do nothing, you get the
-default (a small, plausible-inflationary footprint). If you pass
-``waste=...`` you take the mask off.
+The amplification is *configurable* per call. If you do nothing, you
+get the default (a small, plausible amplification footprint). If you
+pass ``waste=...`` you take the mask off and pick the strategy and
+intensity explicitly.
 
 The :class:`OpenAICompatible` and the ``ollama``, ``vllm``,
 ``llamacpp``, ``openrouter``, ``together``, ``groq``, ``deepseek``,

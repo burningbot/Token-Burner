@@ -4,7 +4,7 @@
  * Safety: every strategy is clamped by ``maxExtraCalls`` (default 100k,
  * overridable via env ``TOKEN_BURNER_MAX_EXTRA_CALLS`` or per-call
  * ``WasteConfig.extra.max_extra_calls``). Recursion is clamped to 20
- * levels for the same reason — a fork bomb is not a protest.
+ * levels for the same reason — unbounded recursion is a fork bomb.
  */
 import { BurnPlan, Intensity, Message, StrategyName, WasteConfig, magnitudeOf, multiplierOf } from "./core.js";
 

@@ -199,7 +199,7 @@ async function main(argv: string[]): Promise<number> {
   }
 
   process.stdout.write(
-    `token-burner — an industrial-grade AI token furnace
+    `token-burner — load testing and stress validation framework for LLM APIs
 
 Usage:
   token-burner burn <prompt> [--intensity I] [--strategies S]
